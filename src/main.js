@@ -4,9 +4,11 @@ let urlInput;
 let generateBtn;
 let terminalOutput;
 let copyBtn;
+let formatSelect;
 
 function generateCommand() {
   const url = urlInput.value.trim();
+  const format = formatSelect.value;
 
   if (!url) {
     terminalOutput.textContent = "Error: Please enter a YouTube URL";
@@ -19,8 +21,20 @@ function generateCommand() {
     return;
   }
 
-  // Generate basic yt-dlp command
-  const command = `yt-dlp "${url}"`;
+  // Build command with format selection
+  let command = 'yt-dlp';
+
+  // Handle format option
+  if (format === 'mergeall') {
+    // Merge all formats: download all and merge them
+    command += ' --merge-output-format mp4';
+  } else if (format) {
+    // Add format specification
+    command += ` -f "${format}"`;
+  }
+  // If format is empty string, no format specification (download all separately)
+
+  command += ` "${url}"`;
   terminalOutput.textContent = command;
 }
 
@@ -57,6 +71,7 @@ window.addEventListener("DOMContentLoaded", () => {
   generateBtn = document.querySelector("#generate-btn");
   terminalOutput = document.querySelector("#terminal-output");
   copyBtn = document.querySelector("#copy-btn");
+  formatSelect = document.querySelector("#format-select");
 
   // Event listeners
   generateBtn.addEventListener("click", generateCommand);
@@ -65,6 +80,13 @@ window.addEventListener("DOMContentLoaded", () => {
   // Allow Enter key to generate command
   urlInput.addEventListener("keypress", (e) => {
     if (e.key === "Enter") {
+      generateCommand();
+    }
+  });
+
+  // Regenerate command when format changes
+  formatSelect.addEventListener("change", () => {
+    if (urlInput.value.trim()) {
       generateCommand();
     }
   });

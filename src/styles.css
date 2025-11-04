@@ -32,7 +32,7 @@ body {
   display: flex;
   flex-direction: column;
   padding: 2rem;
-  gap: 2rem;
+  gap: 1.5rem;
 }
 
 .input-section {
@@ -77,6 +77,45 @@ body {
 
 #generate-btn:active {
   background-color: #244a96;
+}
+
+.options-section {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.option-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.option-group label {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #0f0f0f;
+}
+
+#format-select {
+  padding: 0.6rem 1rem;
+  font-size: 0.95rem;
+  border: 2px solid #ccc;
+  border-radius: 6px;
+  background-color: #fff;
+  color: #0f0f0f;
+  cursor: pointer;
+  min-width: 300px;
+  transition: border-color 0.3s;
+}
+
+#format-select:focus {
+  outline: none;
+  border-color: #396cd8;
+}
+
+#format-select:hover {
+  border-color: #999;
 }
 
 .terminal-section {
@@ -141,5 +180,25 @@ body {
   :root {
     color: #f6f6f6;
     background-color: #2f2f2f;
+  }
+
+  #youtube-url,
+  #format-select {
+    background-color: #1e1e1e;
+    color: #f6f6f6;
+    border-color: #555;
+  }
+
+  #youtube-url:focus,
+  #format-select:focus {
+    border-color: #4a9eff;
+  }
+
+  #format-select:hover {
+    border-color: #777;
+  }
+
+  .option-group label {
+    color: #f6f6f6;
   }
 }

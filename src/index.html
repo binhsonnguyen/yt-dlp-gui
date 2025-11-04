@@ -20,6 +20,23 @@
         <button id="generate-btn">Generate Command</button>
       </div>
 
+      <div class="options-section">
+        <div class="option-group">
+          <label for="format-select">Format Selection:</label>
+          <select id="format-select">
+            <option value="best">Best (single file)</option>
+            <option value="bestvideo+bestaudio">Best* (merge best video + audio, requires ffmpeg)</option>
+            <option value="bestvideo">Best video only</option>
+            <option value="bestaudio">Best audio only</option>
+            <option value="bestvideo*+bestaudio/best">Best video* + audio / Best (fallback to best if merging fails)</option>
+            <option value="worst">Worst quality</option>
+            <option value="worstvideo+worstaudio">Worst* (merge worst video + audio)</option>
+            <option value="">All formats separately (no format specified)</option>
+            <option value="mergeall">Merge all formats (download all and merge)</option>
+          </select>
+        </div>
+      </div>
+
       <div class="terminal-section">
         <div class="terminal-header">
           <span>Generated Command</span>
