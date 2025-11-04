@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "temp-tauri",
+  "productName": "YtDlp GUI",
   "version": "0.1.0",
-  "identifier": "com._.temp-tauri",
+  "identifier": "com.ytdlp-gui.app",
   "build": {
     "frontendDist": "../src"
   },
@@ -10,7 +10,7 @@
     "withGlobalTauri": true,
     "windows": [
       {
-        "title": "temp-tauri",
+        "title": "YtDlp GUI",
         "width": 800,
         "height": 600
       }
